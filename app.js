@@ -33,7 +33,7 @@ app.use(express.static(path.join(__dirname,"/public")));
 app.set("view engine","ejs");
 app.set("views",path.join(__dirname,"views"));
 app.use(express.urlencoded({extended :true}));
-// const mongo_url ="mongodb://127.0.0.1:27017/wanderlust";
+
 const dbUrl = process.env.ATLASDB_URL ;
 
 
@@ -47,7 +47,7 @@ store.on("error", (err) => {
 });
 const sessionOptions = {
     store,
-    secret: "mysupersecretcode",
+    secret : process.env.SECRET ,
     resave: false,
     saveUninitialized: true,
     cookie: {
@@ -58,8 +58,10 @@ const sessionOptions = {
 };
 
 app.get("/",(req,res)=>{
-    res.send("hi i am root")
-});
+    res.redirect("/signup");
+
+   })
+;
 
 app.use(session(sessionOptions));
 app.use(flash());
